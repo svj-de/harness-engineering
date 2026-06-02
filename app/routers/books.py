@@ -17,6 +17,11 @@ def create_book(book: BookCreate, session: Session = Depends(get_session)):
     return book_service.create(session, book)
 
 
+@router.get("/count", response_model=int)
+def count_books(session: Session = Depends(get_session)):
+    return book_service.count(session)
+
+
 @router.get("/{book_id}", response_model=Book)
 def get_book(book_id: int, session: Session = Depends(get_session)):
     book = book_service.get_by_id(session, book_id)

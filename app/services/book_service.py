@@ -11,6 +11,10 @@ def get_by_id(session: Session, book_id: int) -> Optional[Book]:
     return session.get(Book, book_id)
 
 
+def count(session: Session) -> int:
+    return len(list(session.exec(select(Book)).all()))
+
+
 def create(session: Session, data: BookCreate) -> Book:
     book = Book.model_validate(data)
     session.add(book)

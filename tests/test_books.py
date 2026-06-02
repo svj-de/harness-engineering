@@ -75,3 +75,17 @@ def test_delete_book_removes_record(client: TestClient):
 def test_delete_book_not_found_returns_404(client: TestClient):
     response = client.delete("/books/9999")
     assert response.status_code == 404
+
+
+def test_count_returns_zero_when_empty(client: TestClient):
+    response = client.get("/books/count")
+    assert response.status_code == 200
+    assert response.json() == 0
+
+
+def test_count_reflects_created_books(client: TestClient):
+    client.post("/books/", json={"title": "Book One", "author": "Author A", "year": 2001, "isbn": "111-0000000001"})
+    client.post("/books/", json={"title": "Book Two", "author": "Author B", "year": 2002, "isbn": "111-0000000002"})
+    response = client.get("/books/count")
+    assert response.status_code == 200
+    assert response.json() == 2
