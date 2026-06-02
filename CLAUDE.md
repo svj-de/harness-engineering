@@ -34,12 +34,12 @@ Strict one-way dependency chain — never reverse:
 models → database → services → api
 ```
 
-| Layer     | Location          | Responsibility                        |
-|-----------|-------------------|---------------------------------------|
-| models    | `app/models/`     | SQLModel table and schema definitions |
-| database  | `app/database.py` | Session factory, engine setup         |
-| services  | `app/services/`   | Business logic, DB queries            |
-| api       | `app/routers/`    | HTTP handlers, request/response only  |
+| Layer    | Location          | Responsibility                        |
+| -------- | ----------------- | ------------------------------------- |
+| models   | `app/models/`     | SQLModel table and schema definitions |
+| database | `app/database.py` | Session factory, engine setup         |
+| services | `app/services/`   | Business logic, DB queries            |
+| api      | `app/routers/`    | HTTP handlers, request/response only  |
 
 ## Forbidden Patterns
 
@@ -52,3 +52,5 @@ models → database → services → api
 ## Common Mistakes
 
 <!-- Populated as the project evolves -->
+
+- Always regression-test existing functionality when modifying service layer functions — the Stop hook will catch this, but catching it earlier saves iteration cycles.
